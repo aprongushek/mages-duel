@@ -1,0 +1,215 @@
+[gd_scene load_steps=18 format=3 uid="uid://d1t4qwqxpocii"]
+
+[ext_resource type="Script" uid="uid://c4x4xphgdi4ps" path="res://data/scripts/hud.gd" id="1_b8rrl"]
+[ext_resource type="PackedScene" uid="uid://crykkcc1tksdu" path="res://data/elements/hp_bar.tscn" id="1_pslr3"]
+[ext_resource type="FontFile" uid="uid://bhib2q8m6lq83" path="res://data/GNF.ttf" id="3_5tlnv"]
+[ext_resource type="Script" uid="uid://dcbvt02qxy0f7" path="res://data/scripts/new_record.gd" id="4_37xgh"]
+[ext_resource type="Texture2D" uid="uid://ci3l3ni8tayfs" path="res://data/ui/button_green_released.png" id="4_donxp"]
+[ext_resource type="Texture2D" uid="uid://3gbskd74ibg" path="res://data/ui/button_green_pressed.png" id="5_37xgh"]
+[ext_resource type="Texture2D" uid="uid://dbj5tjq8fi5ue" path="res://data/ui/button_red_released.png" id="6_fbygn"]
+[ext_resource type="Texture2D" uid="uid://da4mcinl0d1ur" path="res://data/ui/button_red_pressed.png" id="7_g5rwk"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_cewrt"]
+font = ExtResource("3_5tlnv")
+font_size = 51
+shadow_size = 8
+shadow_color = Color(0.705882, 0.415686, 0, 0.996078)
+
+[sub_resource type="LabelSettings" id="LabelSettings_f5088"]
+font = ExtResource("3_5tlnv")
+font_size = 18
+font_color = Color(1, 0.168627, 0, 1)
+shadow_size = 6
+shadow_color = Color(0.496273, 0.202359, 2.40654e-07, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_skbdo"]
+font = ExtResource("3_5tlnv")
+font_size = 102
+shadow_size = 13
+shadow_color = Color(0.380392, 0.372549, 0.92549, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_qin7o"]
+font = ExtResource("3_5tlnv")
+font_size = 26
+shadow_size = 7
+shadow_color = Color(0.705174, 0.414131, 0, 0.996078)
+
+[sub_resource type="LabelSettings" id="LabelSettings_donxp"]
+font = ExtResource("3_5tlnv")
+font_size = 130
+font_color = Color(1, 0, 0, 1)
+shadow_size = 18
+shadow_color = Color(0.352941, 0, 0, 0.996078)
+
+[sub_resource type="LabelSettings" id="LabelSettings_37xgh"]
+font = ExtResource("3_5tlnv")
+font_size = 130
+font_color = Color(1, 1, 0, 1)
+shadow_size = 18
+shadow_color = Color(0.705174, 0.414131, 0, 0.996078)
+
+[sub_resource type="LabelSettings" id="LabelSettings_6pffp"]
+font = ExtResource("3_5tlnv")
+font_size = 39
+shadow_size = 5
+shadow_color = Color(0.380396, 0.373814, 0.925674, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_6ddgw"]
+font = ExtResource("3_5tlnv")
+font_size = 25
+shadow_size = 7
+shadow_color = Color(0.731051, 0, 0.0859741, 0.996078)
+
+[sub_resource type="LabelSettings" id="LabelSettings_mohn3"]
+font = ExtResource("3_5tlnv")
+font_size = 25
+shadow_size = 7
+shadow_color = Color(0.174252, 0.650081, 0, 0.996078)
+
+[node name="HUD" type="Node2D"]
+script = ExtResource("1_b8rrl")
+
+[node name="hp_bar_enemy" parent="." instance=ExtResource("1_pslr3")]
+position = Vector2(980, 685)
+
+[node name="hp_bar_player" parent="." instance=ExtResource("1_pslr3")]
+position = Vector2(300, 685)
+
+[node name="post_game" type="Node2D" parent="."]
+position = Vector2(640, 330)
+
+[node name="bg" type="ColorRect" parent="post_game"]
+offset_left = -640.0
+offset_top = -330.0
+offset_right = 640.0
+offset_bottom = 390.0
+color = Color(0, 0, 0, 1)
+
+[node name="high_score" type="Label" parent="post_game"]
+offset_left = -150.0
+offset_top = -262.0
+offset_right = 150.0
+offset_bottom = -187.0
+text = "0"
+label_settings = SubResource("LabelSettings_cewrt")
+horizontal_alignment = 1
+vertical_alignment = 1
+uppercase = true
+
+[node name="new_record" type="Label" parent="post_game"]
+offset_left = -35.0
+offset_top = -215.0
+offset_right = 103.0
+offset_bottom = -184.0
+rotation = -0.13439
+pivot_offset = Vector2(68, 15)
+text = "новый рекорд!!!"
+label_settings = SubResource("LabelSettings_f5088")
+horizontal_alignment = 1
+vertical_alignment = 1
+uppercase = true
+script = ExtResource("4_37xgh")
+
+[node name="current_score" type="Label" parent="post_game"]
+offset_left = -250.0
+offset_top = -100.0
+offset_right = 250.0
+text = "0"
+label_settings = SubResource("LabelSettings_skbdo")
+horizontal_alignment = 1
+vertical_alignment = 1
+uppercase = true
+
+[node name="Label2" type="Label" parent="post_game"]
+offset_left = -135.0
+offset_top = -288.0
+offset_right = 136.0
+offset_bottom = -246.0
+text = "лучший счет:"
+label_settings = SubResource("LabelSettings_qin7o")
+horizontal_alignment = 1
+vertical_alignment = 1
+uppercase = true
+
+[node name="label_lose" type="Label" parent="post_game"]
+offset_left = -350.0
+offset_top = 170.0
+offset_right = 350.0
+offset_bottom = 319.0
+text = "ПОРАЖЕНИЕ"
+label_settings = SubResource("LabelSettings_donxp")
+horizontal_alignment = 1
+vertical_alignment = 1
+uppercase = true
+
+[node name="label_win" type="Label" parent="post_game"]
+offset_left = -275.0
+offset_top = 170.0
+offset_right = 275.0
+offset_bottom = 290.0
+text = "ПОБЕДА!"
+label_settings = SubResource("LabelSettings_37xgh")
+horizontal_alignment = 1
+vertical_alignment = 1
+uppercase = true
+
+[node name="Label" type="Label" parent="post_game"]
+offset_left = -146.0
+offset_top = -130.0
+offset_right = 147.0
+offset_bottom = -85.0
+text = "текущий счет:"
+label_settings = SubResource("LabelSettings_6pffp")
+horizontal_alignment = 1
+vertical_alignment = 1
+uppercase = true
+
+[node name="Label3" type="Label" parent="post_game"]
+offset_left = -268.0
+offset_top = 125.0
+offset_right = 3.0
+offset_bottom = 167.0
+text = "выйти в меню"
+label_settings = SubResource("LabelSettings_6ddgw")
+horizontal_alignment = 1
+vertical_alignment = 1
+uppercase = true
+
+[node name="label_continue" type="Label" parent="post_game"]
+offset_left = -1.0
+offset_top = 125.0
+offset_right = 270.0
+offset_bottom = 167.0
+text = "продолжить!"
+label_settings = SubResource("LabelSettings_mohn3")
+horizontal_alignment = 1
+vertical_alignment = 1
+uppercase = true
+
+[node name="contine" type="TextureButton" parent="post_game"]
+offset_left = 105.0
+offset_top = 75.0
+offset_right = 123.0
+offset_bottom = 91.0
+scale = Vector2(3, 3)
+texture_normal = ExtResource("4_donxp")
+texture_pressed = ExtResource("5_37xgh")
+
+[node name="exit" type="TextureButton" parent="post_game"]
+offset_left = -158.0
+offset_top = 75.0
+offset_right = -140.0
+offset_bottom = 91.0
+scale = Vector2(3, 3)
+texture_normal = ExtResource("6_fbygn")
+texture_pressed = ExtResource("7_g5rwk")
+
+[node name="shadow" type="ColorRect" parent="post_game"]
+offset_left = -640.0
+offset_top = -330.0
+offset_right = 640.0
+offset_bottom = 390.0
+color = Color(0, 0, 0, 1)
+
+[connection signal="button_down" from="post_game/contine" to="." method="_on_contine_button_down"]
+[connection signal="button_down" from="post_game/exit" to="." method="_on_exit_button_down"]

@@ -1,0 +1,25 @@
+[gd_scene load_steps=3 format=3 uid="uid://g2xbpn8q3v14"]
+
+[ext_resource type="Texture2D" uid="uid://mjm4ed33uwij" path="res://data/sprites/particle.png" id="1_vppbd"]
+
+[sub_resource type="Curve" id="Curve_8fgtc"]
+_data = [Vector2(0.00564972, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[node name="fx_orb" type="Node2D"]
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="."]
+amount = 7
+texture = ExtResource("1_vppbd")
+lifetime = 0.7
+speed_scale = 2.0
+randomness = 0.2
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 4.0
+initial_velocity_max = 20.0
+angular_velocity_min = -100.0
+angular_velocity_max = 100.0
+scale_amount_min = 2.0
+scale_amount_max = 6.0
+scale_amount_curve = SubResource("Curve_8fgtc")

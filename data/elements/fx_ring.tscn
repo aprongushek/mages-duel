@@ -1,0 +1,28 @@
+[gd_scene load_steps=4 format=3 uid="uid://bcm8j8g0sts1b"]
+
+[ext_resource type="Texture2D" uid="uid://mjm4ed33uwij" path="res://data/sprites/particle.png" id="1_l08bb"]
+[ext_resource type="Script" uid="uid://cih03fwvq2nvl" path="res://data/scripts/fx_ring.gd" id="1_v86ye"]
+
+[sub_resource type="Curve" id="Curve_v86ye"]
+_data = [Vector2(0, 0.516854), 0.0, 2.15449, 0, 0, Vector2(1, 0.134832), -3.05417, 0.0, 0, 0]
+point_count = 2
+
+[node name="fx_ring" type="Node2D"]
+script = ExtResource("1_v86ye")
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="."]
+amount = 25
+texture = ExtResource("1_l08bb")
+emission_shape = 5
+emission_points = PackedVector2Array()
+emission_normals = PackedVector2Array()
+emission_colors = PackedColorArray()
+spread = 0.0
+gravity = Vector2(0, 0)
+angular_velocity_min = 60.0
+angular_velocity_max = 120.0
+orbit_velocity_min = -0.5
+orbit_velocity_max = 0.5
+scale_amount_min = 1.5
+scale_amount_max = 2.0
+scale_amount_curve = SubResource("Curve_v86ye")

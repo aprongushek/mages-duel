@@ -1,0 +1,106 @@
+[gd_scene load_steps=16 format=3 uid="uid://bt260kr711xt6"]
+
+[ext_resource type="Script" uid="uid://ctu6ovwkwenuw" path="res://data/scripts/enemy.gd" id="1_7k752"]
+[ext_resource type="Texture2D" uid="uid://dp6so4n63secr" path="res://data/sprites/red_turret.png" id="2_6fkx2"]
+[ext_resource type="Texture2D" uid="uid://dlr3wusyly4o0" path="res://data/sprites/red_body_halftrack.png" id="2_7k752"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6fkx2"]
+atlas = ExtResource("2_7k752")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tywjb"]
+atlas = ExtResource("2_7k752")
+region = Rect2(0, 128, 128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_y1x4m"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6fkx2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tywjb")
+}],
+"loop": true,
+"name": &"moving",
+"speed": 5.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y1x4m"]
+atlas = ExtResource("2_6fkx2")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c8mm0"]
+atlas = ExtResource("2_6fkx2")
+region = Rect2(0, 128, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_euh5h"]
+atlas = ExtResource("2_6fkx2")
+region = Rect2(0, 256, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bfy41"]
+atlas = ExtResource("2_6fkx2")
+region = Rect2(0, 384, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gb6hy"]
+atlas = ExtResource("2_6fkx2")
+region = Rect2(0, 512, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qs1et"]
+atlas = ExtResource("2_6fkx2")
+region = Rect2(0, 640, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_615jx"]
+atlas = ExtResource("2_6fkx2")
+region = Rect2(0, 768, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m4ph8"]
+atlas = ExtResource("2_6fkx2")
+region = Rect2(0, 896, 128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_bvkiv"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y1x4m")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c8mm0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_euh5h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bfy41")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gb6hy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qs1et")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_615jx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m4ph8")
+}],
+"loop": false,
+"name": &"firing",
+"speed": 5.0
+}]
+
+[node name="enemy" type="CharacterBody2D"]
+script = ExtResource("1_7k752")
+metadata/_custom_type_script = "uid://c2rf2wkpapvrd"
+
+[node name="body" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_y1x4m")
+animation = &"moving"
+
+[node name="turret" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_bvkiv")
+animation = &"firing"
+frame = 3
+frame_progress = 0.526857
+speed_scale = 2.0

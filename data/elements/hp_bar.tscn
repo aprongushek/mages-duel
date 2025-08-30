@@ -1,0 +1,21 @@
+[gd_scene load_steps=3 format=3 uid="uid://crykkcc1tksdu"]
+
+[ext_resource type="Texture2D" uid="uid://cnhb0sp4v5y08" path="res://data/ui/hp_bar_bg.png" id="1_74p82"]
+[ext_resource type="Texture2D" uid="uid://jckqjbk3levy" path="res://data/ui/hp_bar.png" id="2_xs300"]
+
+[node name="hp_bar" type="Node2D"]
+
+[node name="bottom" type="Sprite2D" parent="."]
+scale = Vector2(5.52778, 5.92857)
+texture = ExtResource("1_74p82")
+
+[node name="bar" type="ColorRect" parent="."]
+offset_left = -81.0
+offset_top = -13.0
+offset_right = 83.0
+offset_bottom = 13.0
+
+[node name="top" type="Sprite2D" parent="."]
+position = Vector2(-1.52588e-05, 1.90735e-06)
+scale = Vector2(5.14286, 4.68182)
+texture = ExtResource("2_xs300")

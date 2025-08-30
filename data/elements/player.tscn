@@ -1,0 +1,105 @@
+[gd_scene load_steps=16 format=3 uid="uid://ciwptgd8qca5f"]
+
+[ext_resource type="Script" uid="uid://c50cuq8qgmnth" path="res://data/scripts/player.gd" id="1_110uq"]
+[ext_resource type="Texture2D" uid="uid://bh1xb2ul4tv3s" path="res://data/sprites/blue_body_halftruck.png" id="2_gtlta"]
+[ext_resource type="Texture2D" uid="uid://brch5hvwtv8kd" path="res://data/sprites/blue_turret.png" id="3_vkbm2"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gtlta"]
+atlas = ExtResource("2_gtlta")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vkbm2"]
+atlas = ExtResource("2_gtlta")
+region = Rect2(0, 128, 128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_7bj7m"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gtlta")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vkbm2")
+}],
+"loop": true,
+"name": &"moving",
+"speed": 5.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k517j"]
+atlas = ExtResource("3_vkbm2")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_af066"]
+atlas = ExtResource("3_vkbm2")
+region = Rect2(0, 128, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qxel8"]
+atlas = ExtResource("3_vkbm2")
+region = Rect2(0, 256, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yr7wl"]
+atlas = ExtResource("3_vkbm2")
+region = Rect2(0, 384, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nw6ae"]
+atlas = ExtResource("3_vkbm2")
+region = Rect2(0, 512, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2sbeq"]
+atlas = ExtResource("3_vkbm2")
+region = Rect2(0, 640, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ixsu1"]
+atlas = ExtResource("3_vkbm2")
+region = Rect2(0, 768, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i56qi"]
+atlas = ExtResource("3_vkbm2")
+region = Rect2(0, 896, 128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_bc70q"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k517j")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_af066")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qxel8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yr7wl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nw6ae")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2sbeq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ixsu1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i56qi")
+}],
+"loop": false,
+"name": &"firing",
+"speed": 5.0
+}]
+
+[node name="player" type="CharacterBody2D"]
+script = ExtResource("1_110uq")
+
+[node name="body" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_7bj7m")
+animation = &"moving"
+
+[node name="turret" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_bc70q")
+animation = &"firing"
+speed_scale = 2.0
+
+[node name="gestures" type="Gestures" parent="."]

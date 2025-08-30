@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3 uid="uid://cpxplt6yl8scc"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4h868"]
+size = Vector2(10, 700)
+
+[node name="invisible_wall_vert" type="StaticBody2D"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(15, 360)
+shape = SubResource("RectangleShape2D_4h868")

@@ -1,0 +1,54 @@
+[gd_scene load_steps=8 format=3 uid="uid://qtcf5g625470"]
+
+[ext_resource type="Script" uid="uid://j4ptqic8egg8" path="res://data/scripts/game.gd" id="1_cm1mk"]
+[ext_resource type="Texture2D" uid="uid://d04tje3nca6c4" path="res://data/sprites/background.png" id="2_xrcq8"]
+[ext_resource type="PackedScene" uid="uid://cpxplt6yl8scc" path="res://data/elements/invisible_wall_vert.tscn" id="3_8f0t6"]
+[ext_resource type="PackedScene" uid="uid://ciwptgd8qca5f" path="res://data/elements/player.tscn" id="4_cm1mk"]
+[ext_resource type="PackedScene" uid="uid://bim8sw05u74n2" path="res://data/elements/invisible_wall_hor.tscn" id="4_dkc81"]
+[ext_resource type="PackedScene" uid="uid://bt260kr711xt6" path="res://data/elements/enemy.tscn" id="6_xrcq8"]
+[ext_resource type="PackedScene" uid="uid://d1t4qwqxpocii" path="res://data/elements/hud.tscn" id="7_r3eax"]
+
+[node name="game" type="Node2D"]
+script = ExtResource("1_cm1mk")
+
+[node name="background" type="Sprite2D" parent="."]
+texture_filter = 4
+texture_repeat = 2
+position = Vector2(640, 360)
+texture = ExtResource("2_xrcq8")
+region_rect = Rect2(0, 0, 437.333, 250.667)
+
+[node name="invisible_wall_vert" parent="." instance=ExtResource("3_8f0t6")]
+position = Vector2(12, 0)
+
+[node name="invisible_wall_vert2" parent="." instance=ExtResource("3_8f0t6")]
+position = Vector2(1239, 0)
+
+[node name="invisible_wall_vert3" parent="." instance=ExtResource("3_8f0t6")]
+position = Vector2(684, 0)
+
+[node name="invisible_wall_vert4" parent="." instance=ExtResource("3_8f0t6")]
+position = Vector2(566, 0)
+
+[node name="invisible_wall_hor" parent="." instance=ExtResource("4_dkc81")]
+position = Vector2(0, 17)
+
+[node name="invisible_wall_hor2" parent="." instance=ExtResource("4_dkc81")]
+position = Vector2(0, 665)
+
+[node name="player" parent="." instance=ExtResource("4_cm1mk")]
+position = Vector2(303, 337)
+
+[node name="enemy" parent="." instance=ExtResource("6_xrcq8")]
+position = Vector2(960, 340)
+
+[node name="HUD" parent="." instance=ExtResource("7_r3eax")]
+
+[node name="shadow" type="ColorRect" parent="."]
+top_level = true
+offset_right = 1281.0
+offset_bottom = 720.0
+color = Color(0, 0, 0, 0)
+
+[node name="symbol_line" type="Line2D" parent="."]
+top_level = true

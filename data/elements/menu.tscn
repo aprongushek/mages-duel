@@ -1,0 +1,153 @@
+[gd_scene load_steps=13 format=3 uid="uid://dg20ecfevtffd"]
+
+[ext_resource type="Script" uid="uid://cxmsyr3ttidhm" path="res://data/scripts/menu.gd" id="1_7kx77"]
+[ext_resource type="Texture2D" uid="uid://be3qxfvfyo65s" path="res://data/ui/menu_background.png" id="2_1tpq4"]
+[ext_resource type="FontFile" uid="uid://bhib2q8m6lq83" path="res://data/GNF.ttf" id="3_wrr4a"]
+[ext_resource type="Texture2D" uid="uid://ci3l3ni8tayfs" path="res://data/ui/button_green_released.png" id="4_nva4e"]
+[ext_resource type="Texture2D" uid="uid://3gbskd74ibg" path="res://data/ui/button_green_pressed.png" id="5_wvkhl"]
+[ext_resource type="Texture2D" uid="uid://dbj5tjq8fi5ue" path="res://data/ui/button_red_released.png" id="6_upmsk"]
+[ext_resource type="Texture2D" uid="uid://da4mcinl0d1ur" path="res://data/ui/button_red_pressed.png" id="7_61hqu"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_jyvwd"]
+font = ExtResource("3_wrr4a")
+font_size = 100
+shadow_size = 11
+shadow_color = Color(0.705882, 0.415686, 0, 0.996078)
+
+[sub_resource type="LabelSettings" id="LabelSettings_prsn6"]
+font = ExtResource("3_wrr4a")
+font_size = 50
+shadow_size = 11
+shadow_color = Color(0.705882, 0.415686, 0, 0.996078)
+
+[sub_resource type="LabelSettings" id="LabelSettings_nf0h4"]
+font = ExtResource("3_wrr4a")
+font_size = 25
+shadow_size = 7
+shadow_color = Color(0.174252, 0.650081, 0, 0.996078)
+
+[sub_resource type="LabelSettings" id="LabelSettings_wgseq"]
+font = ExtResource("3_wrr4a")
+font_size = 25
+shadow_size = 7
+shadow_color = Color(0.731051, 0, 0.0859741, 0.996078)
+
+[sub_resource type="LabelSettings" id="LabelSettings_gavfq"]
+font = ExtResource("3_wrr4a")
+font_size = 21
+font_color = Color(0.505344, 0.505344, 0.505344, 1)
+
+[node name="menu" type="Node2D"]
+script = ExtResource("1_7kx77")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(640, 360)
+texture = ExtResource("2_1tpq4")
+
+[node name="high_score" type="Label" parent="."]
+offset_left = 85.0
+offset_top = 150.0
+offset_right = 451.0
+offset_bottom = 265.0
+text = "0"
+label_settings = SubResource("LabelSettings_jyvwd")
+vertical_alignment = 1
+
+[node name="Label" type="Label" parent="."]
+offset_left = 88.0
+offset_top = 52.0
+offset_right = 454.0
+offset_bottom = 167.0
+text = "Лучший счет:"
+label_settings = SubResource("LabelSettings_prsn6")
+vertical_alignment = 1
+uppercase = true
+
+[node name="Label2" type="Label" parent="."]
+offset_left = 121.0
+offset_top = 450.0
+offset_right = 392.0
+offset_bottom = 492.0
+text = "НАЧАТЬ ИГРУ"
+label_settings = SubResource("LabelSettings_nf0h4")
+horizontal_alignment = 1
+vertical_alignment = 1
+uppercase = true
+
+[node name="Label3" type="Label" parent="."]
+offset_left = 138.0
+offset_top = 562.0
+offset_right = 409.0
+offset_bottom = 604.0
+text = "выйти из игры"
+label_settings = SubResource("LabelSettings_wgseq")
+horizontal_alignment = 1
+vertical_alignment = 1
+uppercase = true
+
+[node name="Label4" type="Label" parent="."]
+offset_left = 511.0
+offset_top = 105.0
+offset_right = 754.0
+offset_bottom = 172.0
+text = "урон при попадании:"
+label_settings = SubResource("LabelSettings_gavfq")
+vertical_alignment = 1
+uppercase = true
+
+[node name="Label5" type="Label" parent="."]
+offset_left = 511.0
+offset_top = 241.0
+offset_right = 754.0
+offset_bottom = 308.0
+text = "урон по области:"
+label_settings = SubResource("LabelSettings_gavfq")
+vertical_alignment = 1
+uppercase = true
+
+[node name="Label6" type="Label" parent="."]
+offset_left = 511.0
+offset_top = 391.0
+offset_right = 754.0
+offset_bottom = 458.0
+text = "щит/лечение:"
+label_settings = SubResource("LabelSettings_gavfq")
+vertical_alignment = 1
+uppercase = true
+
+[node name="Label7" type="Label" parent="."]
+offset_left = 511.0
+offset_top = 536.0
+offset_right = 759.0
+offset_bottom = 603.0
+text = "ускорение/замедление:"
+label_settings = SubResource("LabelSettings_gavfq")
+vertical_alignment = 1
+uppercase = true
+
+[node name="start" type="TextureButton" parent="."]
+offset_left = 82.0
+offset_top = 440.0
+offset_right = 100.0
+offset_bottom = 456.0
+scale = Vector2(4, 4)
+texture_normal = ExtResource("4_nva4e")
+texture_pressed = ExtResource("5_wvkhl")
+
+[node name="exit" type="TextureButton" parent="."]
+offset_left = 82.0
+offset_top = 550.0
+offset_right = 100.0
+offset_bottom = 566.0
+scale = Vector2(4, 4)
+texture_normal = ExtResource("6_upmsk")
+texture_pressed = ExtResource("7_61hqu")
+
+[node name="shadow" type="ColorRect" parent="."]
+offset_left = 2.0
+offset_right = 1282.0
+offset_bottom = 720.0
+color = Color(0, 0, 0, 1)
+
+[connection signal="button_down" from="start" to="." method="_on_start_button_down"]
+[connection signal="button_down" from="exit" to="." method="_on_exit_button_down"]
